@@ -6,7 +6,8 @@ from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from PyPDF2 import PdfReader
 
 from backend.database.store import store
-from backend.schemas import DocumentResponse, UploadResponse
+from backend.ml_models.summarizer import summarizer
+from backend.schemas import DocumentResponse, SummaryResponse, UploadResponse
 
 
 router = APIRouter(tags=["study"])
@@ -49,3 +50,16 @@ def get_document(doc_id: str) -> DocumentResponse:
         char_count=len(document.raw_text),
         preview=preview,
     )
+
+
+@router.get("/summary/{doc_id}", response_model=SummaryResponse)
+def get_summary(doc_id: str) -> SummaryResponse:
+    document = store.get_document(doc_id)
+    if not document:
+        raise HTTPException(status_code=404, detail="Document not found.")
+
+    if not document.summary:
+        store.set_summary(doc_id, summarizer.summarize(document.raw_text, max_points=5))
+        document = store.get_document(doc_id)
+    bullets = document.summary if document else []
+    return SummaryResponse(doc_id=doc_id, bullets=bullets)

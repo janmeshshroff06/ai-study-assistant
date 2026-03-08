@@ -37,6 +37,15 @@ python -m uvicorn backend.app:app --reload --port 8000
 
 Why `python -m uvicorn`: this guarantees `uvicorn` runs from your active `.venv`.
 
+Optional model-based summaries (Milestone 2):
+
+```bash
+python -m pip install transformers
+USE_TRANSFORMERS=true python -m uvicorn backend.app:app --reload --port 8000
+```
+
+If `transformers` is not installed or fails to load, the app automatically uses heuristic summarization.
+
 ## 3) Frontend Setup (React + Vite)
 
 In a second terminal:
@@ -69,6 +78,12 @@ Upload test:
 curl -X POST "http://127.0.0.1:8000/api/upload" \
   -F "user_id=demo-user" \
   -F "file=@README.md"
+```
+
+Summary test:
+
+```bash
+curl "http://127.0.0.1:8000/api/summary/<doc_id>"
 ```
 
 ## 5) Run Tests

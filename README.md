@@ -11,7 +11,7 @@ ML + Web app that helps students study smarter from notes, PDFs, and text.
    - Build `POST /upload` to accept PDF/TXT.
    - Extract text and store by `doc_id`.
    - Deliverable: upload works end-to-end.
-3. Milestone 2: Summarization
+3. Milestone 2: Summarization (Done)
    - Build `GET /summary/{doc_id}`.
    - Start with heuristic summary, optional Transformers toggle.
    - Deliverable: 3–5 clean bullet points.
@@ -36,6 +36,7 @@ ML + Web app that helps students study smarter from notes, PDFs, and text.
 
 - `POST /api/upload`
 - `GET /api/documents/{doc_id}`
+- `GET /api/summary/{doc_id}`
 - `GET /health`
 
 ## Installation

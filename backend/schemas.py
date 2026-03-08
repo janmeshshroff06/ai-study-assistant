@@ -13,3 +13,8 @@ class DocumentResponse(BaseModel):
     file_name: str
     char_count: int
     preview: str
+
+
+class SummaryResponse(BaseModel):
+    doc_id: str
+    bullets: list[str]
