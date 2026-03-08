@@ -1,34 +1,43 @@
-# Ai Study Assistant
+# AI Study Assistant
 
-Milestone 1 complete: document ingestion API.
+ML + Web app that helps students study smarter from notes, PDFs, and text.
 
-## Milestone 1 Scope
+## Project Status
 
-- Upload PDF or text files.
-- Extract readable text.
-- Store uploaded document in an in-memory store.
-- Retrieve uploaded document metadata and preview by `doc_id`.
+1. Foundation (Done)
+   - Repo initialized, first commit pushed.
+   - Project scaffold started (`backend/`, `frontend/`, `datasets/`).
+2. Milestone 1: Document Ingestion (Done)
+   - Build `POST /upload` to accept PDF/TXT.
+   - Extract text and store by `doc_id`.
+   - Deliverable: upload works end-to-end.
+3. Milestone 2: Summarization
+   - Build `GET /summary/{doc_id}`.
+   - Start with heuristic summary, optional Transformers toggle.
+   - Deliverable: 3–5 clean bullet points.
+4. Milestone 3: Quiz Generation
+   - Build `POST /quiz/{doc_id}`.
+   - Generate 5 questions + answers + topic tags.
+   - Deliverable: quiz output tied to each document.
+5. Milestone 4: Performance + Weak Topics
+   - Build `POST /quiz/submit`.
+   - Track topic accuracy per user.
+   - Build `GET /recommendations/{user_id}`.
+   - Deliverable: ranked weak-topic recommendations.
+6. Milestone 5: Frontend Workflow
+   - Upload page -> summary -> quiz -> submit -> dashboard.
+   - Show accuracy + focus topics.
+   - Deliverable: complete user flow from one screen.
+7. Milestone 6: Production Polish
+   - Add PostgreSQL, auth, tests, Docker, deployment.
+   - Deliverable: portfolio-ready app with live URL + README demo.
 
-## Backend Setup
-
-```bash
-python3 -m pip install -r backend/requirements-dev.txt
-```
-
-## Run API
-
-```bash
-uvicorn backend.app:app --reload --port 8000
-```
-
-## Available Endpoints
+## Current API (Milestone 1)
 
 - `POST /api/upload`
 - `GET /api/documents/{doc_id}`
 - `GET /health`
 
-## Run Tests
+## Installation
 
-```bash
-pytest backend/tests -q
-```
+See [INSTALL.md](INSTALL.md) for full setup and run instructions.
