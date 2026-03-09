@@ -56,6 +56,13 @@ npm install
 npm run dev
 ```
 
+Milestone 5 workflow test:
+
+- Upload a PDF/TXT from the UI.
+- Confirm summary and quiz sections populate.
+- Mark answers as correct/incorrect and submit.
+- Confirm dashboard score/accuracy and recommendations update.
+
 Frontend default URL:
 
 - `http://127.0.0.1:5173`

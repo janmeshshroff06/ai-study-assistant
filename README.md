@@ -24,7 +24,7 @@ ML + Web app that helps students study smarter from notes, PDFs, and text.
    - Track topic accuracy per user.
    - Build `GET /recommendations/{user_id}`.
    - Deliverable: ranked weak-topic recommendations.
-6. Milestone 5: Frontend Workflow
+6. Milestone 5: Frontend Workflow (Done)
    - Upload page -> summary -> quiz -> submit -> dashboard.
    - Show accuracy + focus topics.
    - Deliverable: complete user flow from one screen.
@@ -41,6 +41,14 @@ ML + Web app that helps students study smarter from notes, PDFs, and text.
 - `POST /api/quiz/submit`
 - `GET /api/recommendations/{user_id}`
 - `GET /health`
+
+## Frontend Flow (Milestone 5)
+
+1. Open the app at `http://127.0.0.1:5173`.
+2. Enter a `user_id` and upload a PDF/TXT file.
+3. Review generated summary bullets.
+4. Mark quiz answers and submit quiz results.
+5. View dashboard score, accuracy bar, and focus-topic recommendations.
 
 ## Installation
 
