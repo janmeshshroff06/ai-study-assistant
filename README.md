@@ -19,7 +19,7 @@ ML + Web app that helps students study smarter from notes, PDFs, and text.
    - Build `POST /quiz/{doc_id}`.
    - Generate 5 questions + answers + topic tags.
    - Deliverable: quiz output tied to each document.
-5. Milestone 4: Performance + Weak Topics
+5. Milestone 4: Performance + Weak Topics (Done)
    - Build `POST /quiz/submit`.
    - Track topic accuracy per user.
    - Build `GET /recommendations/{user_id}`.
@@ -32,12 +32,14 @@ ML + Web app that helps students study smarter from notes, PDFs, and text.
    - Add PostgreSQL, auth, tests, Docker, deployment.
    - Deliverable: portfolio-ready app with live URL + README demo.
 
-## Current API (Milestone 1)
+## Current API (Milestone 4)
 
 - `POST /api/upload`
 - `GET /api/documents/{doc_id}`
 - `GET /api/summary/{doc_id}`
 - `POST /api/quiz/{doc_id}`
+- `POST /api/quiz/submit`
+- `GET /api/recommendations/{user_id}`
 - `GET /health`
 
 ## Installation

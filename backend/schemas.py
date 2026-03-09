@@ -29,3 +29,33 @@ class QuizQuestion(BaseModel):
 class QuizResponse(BaseModel):
     doc_id: str
     questions: list[QuizQuestion]
+
+
+class QuizSubmissionItem(BaseModel):
+    question: str
+    topic: str
+    is_correct: bool
+
+
+class QuizSubmissionRequest(BaseModel):
+    user_id: str
+    doc_id: str
+    responses: list[QuizSubmissionItem]
+
+
+class QuizSubmissionResponse(BaseModel):
+    score: int
+    total: int
+    accuracy: float
+
+
+class RecommendationItem(BaseModel):
+    topic: str
+    accuracy: float
+    attempts: int
+    recommendation: str
+
+
+class RecommendationResponse(BaseModel):
+    user_id: str
+    focus_topics: list[RecommendationItem]

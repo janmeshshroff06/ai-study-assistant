@@ -92,6 +92,27 @@ Quiz generation test:
 curl -X POST "http://127.0.0.1:8000/api/quiz/<doc_id>"
 ```
 
+Quiz submission test:
+
+```bash
+curl -X POST "http://127.0.0.1:8000/api/quiz/submit" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "user_id": "demo-user",
+    "doc_id": "<doc_id>",
+    "responses": [
+      {"question": "q1", "topic": "recursion", "is_correct": false},
+      {"question": "q2", "topic": "arrays", "is_correct": true}
+    ]
+  }'
+```
+
+Recommendations test:
+
+```bash
+curl "http://127.0.0.1:8000/api/recommendations/demo-user"
+```
+
 ## 5) Run Tests
 
 From repo root:

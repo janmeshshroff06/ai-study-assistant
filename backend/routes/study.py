@@ -5,10 +5,20 @@ import io
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from PyPDF2 import PdfReader
 
-from backend.database.store import store
+from backend.database.store import QuizAttempt, store
+from backend.ml_models.performance_model import rank_focus_topics
 from backend.ml_models.quiz_generator import generate_quiz
 from backend.ml_models.summarizer import summarizer
-from backend.schemas import DocumentResponse, QuizResponse, SummaryResponse, UploadResponse
+from backend.schemas import (
+    DocumentResponse,
+    QuizResponse,
+    QuizSubmissionRequest,
+    QuizSubmissionResponse,
+    RecommendationItem,
+    RecommendationResponse,
+    SummaryResponse,
+    UploadResponse,
+)
 
 
 router = APIRouter(tags=["study"])
@@ -64,6 +74,38 @@ def get_summary(doc_id: str) -> SummaryResponse:
         document = store.get_document(doc_id)
     bullets = document.summary if document else []
     return SummaryResponse(doc_id=doc_id, bullets=bullets)
+
+
+@router.post("/quiz/submit", response_model=QuizSubmissionResponse)
+def submit_quiz(payload: QuizSubmissionRequest) -> QuizSubmissionResponse:
+    document = store.get_document(payload.doc_id)
+    if not document:
+        raise HTTPException(status_code=404, detail="Document not found.")
+
+    total = len(payload.responses)
+    score = sum(1 for item in payload.responses if item.is_correct)
+    accuracy = (score / total) if total else 0.0
+
+    attempts = [
+        QuizAttempt(
+            user_id=payload.user_id,
+            doc_id=payload.doc_id,
+            topic=item.topic,
+            is_correct=item.is_correct,
+        )
+        for item in payload.responses
+    ]
+    store.add_attempts(attempts)
+
+    return QuizSubmissionResponse(score=score, total=total, accuracy=round(accuracy, 2))
+
+
+@router.get("/recommendations/{user_id}", response_model=RecommendationResponse)
+def get_recommendations(user_id: str) -> RecommendationResponse:
+    topic_stats = store.topic_stats(user_id)
+    ranked = rank_focus_topics(topic_stats, top_k=5, min_attempts=1)
+    focus_topics = [RecommendationItem(**item) for item in ranked]
+    return RecommendationResponse(user_id=user_id, focus_topics=focus_topics)
 
 
 @router.post("/quiz/{doc_id}", response_model=QuizResponse)
