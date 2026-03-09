@@ -86,6 +86,12 @@ Summary test:
 curl "http://127.0.0.1:8000/api/summary/<doc_id>"
 ```
 
+Quiz generation test:
+
+```bash
+curl -X POST "http://127.0.0.1:8000/api/quiz/<doc_id>"
+```
+
 ## 5) Run Tests
 
 From repo root:

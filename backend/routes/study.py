@@ -6,8 +6,9 @@ from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from PyPDF2 import PdfReader
 
 from backend.database.store import store
+from backend.ml_models.quiz_generator import generate_quiz
 from backend.ml_models.summarizer import summarizer
-from backend.schemas import DocumentResponse, SummaryResponse, UploadResponse
+from backend.schemas import DocumentResponse, QuizResponse, SummaryResponse, UploadResponse
 
 
 router = APIRouter(tags=["study"])
@@ -63,3 +64,17 @@ def get_summary(doc_id: str) -> SummaryResponse:
         document = store.get_document(doc_id)
     bullets = document.summary if document else []
     return SummaryResponse(doc_id=doc_id, bullets=bullets)
+
+
+@router.post("/quiz/{doc_id}", response_model=QuizResponse)
+def create_quiz(doc_id: str) -> QuizResponse:
+    document = store.get_document(doc_id)
+    if not document:
+        raise HTTPException(status_code=404, detail="Document not found.")
+
+    questions = store.get_quiz(doc_id)
+    if not questions:
+        questions = generate_quiz(document.raw_text, num_questions=5)
+        store.set_quiz(doc_id, questions)
+
+    return QuizResponse(doc_id=doc_id, questions=questions)

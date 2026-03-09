@@ -15,7 +15,7 @@ ML + Web app that helps students study smarter from notes, PDFs, and text.
    - Build `GET /summary/{doc_id}`.
    - Start with heuristic summary, optional Transformers toggle.
    - Deliverable: 3–5 clean bullet points.
-4. Milestone 3: Quiz Generation
+4. Milestone 3: Quiz Generation (Done)
    - Build `POST /quiz/{doc_id}`.
    - Generate 5 questions + answers + topic tags.
    - Deliverable: quiz output tied to each document.
@@ -37,6 +37,7 @@ ML + Web app that helps students study smarter from notes, PDFs, and text.
 - `POST /api/upload`
 - `GET /api/documents/{doc_id}`
 - `GET /api/summary/{doc_id}`
+- `POST /api/quiz/{doc_id}`
 - `GET /health`
 
 ## Installation

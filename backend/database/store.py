@@ -15,6 +15,7 @@ class Document:
 class InMemoryStore:
     def __init__(self) -> None:
         self.documents: dict[str, Document] = {}
+        self.quizzes: dict[str, list[dict[str, str]]] = {}
 
     def add_document(self, user_id: str, file_name: str, raw_text: str) -> str:
         doc_id = str(uuid4())
@@ -33,6 +34,12 @@ class InMemoryStore:
         document = self.documents.get(doc_id)
         if document:
             document.summary = bullets
+
+    def set_quiz(self, doc_id: str, questions: list[dict[str, str]]) -> None:
+        self.quizzes[doc_id] = questions
+
+    def get_quiz(self, doc_id: str) -> list[dict[str, str]]:
+        return self.quizzes.get(doc_id, [])
 
 
 store = InMemoryStore()

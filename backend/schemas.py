@@ -18,3 +18,14 @@ class DocumentResponse(BaseModel):
 class SummaryResponse(BaseModel):
     doc_id: str
     bullets: list[str]
+
+
+class QuizQuestion(BaseModel):
+    question: str
+    answer: str
+    topic: str
+
+
+class QuizResponse(BaseModel):
+    doc_id: str
+    questions: list[QuizQuestion]
